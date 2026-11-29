@@ -86,15 +86,18 @@ jobs:
           key: system-image-android-${{ matrix.api-level }}-google_apis-x86_64
 
       # A cached AVD with a boot snapshot lets the test run resume the emulator instead of
-      # cold-booting it. The snapshot is generated once, only when the cache misses.
-      - name: Cache AVD
+      # cold-booting it. The snapshot is generated once, only when the cache misses, and saved
+      # before the tests run: saved after them, the AVD's disk would contain the app signed with
+      # that runner's throwaway debug key, and every later run that cold-boots (a newer emulator
+      # cannot load the snapshot) fails with INSTALL_FAILED_UPDATE_INCOMPATIBLE.
+      - name: Restore AVD
         id: avd-cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: |
             ~/.android/avd/*
             ~/.android/adb*
-          key: avd-android-${{ matrix.api-level }}-google_apis-x86_64
+          key: avd-v2-android-${{ matrix.api-level }}-google_apis-x86_64
 
       - name: Generate AVD snapshot
         if: steps.avd-cache.outputs.cache-hit != 'true'
@@ -107,6 +110,15 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: false
           script: echo "Generated AVD snapshot for caching."
+
+      - name: Save AVD
+        if: steps.avd-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: |
+            ~/.android/avd/*
+            ~/.android/adb*
+          key: ${{ steps.avd-cache.outputs.cache-primary-key }}
 
       - uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
         with:
