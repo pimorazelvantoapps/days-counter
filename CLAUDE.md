@@ -6,7 +6,7 @@ Anweisungen für Coding-Agents in diesem Projekt. Für menschliche Leser gilt `R
 
 Android-Homescreen-Widget (1x1), das die Tage bis zu einem Zieldatum zählt.
 Design und Anforderungen: `docs/superpowers/specs/2026-09-08-days-counter-widget-design.md`.
-Kotlin, minSdk 33, compileSdk/targetSdk 37, Jetpack Glance (Widget), Jetpack Compose (Konfiguration).
+Kotlin, minSdk 33, compileSdk 37.2, targetSdk 37, Jetpack Glance (Widget), Jetpack Compose (Konfiguration).
 
 ## Befehle
 

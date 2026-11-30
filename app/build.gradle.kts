@@ -19,7 +19,9 @@ val signingKeystoreFile: String? = providers.environmentVariable("SIGNING_KEYSTO
 
 android {
     namespace = "com.pimorazelvanto.dayscounter"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) { minorApiLevel = 2 }
+    }
 
     signingConfigs {
         if (signingKeystoreFile != null) {

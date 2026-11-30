@@ -31,7 +31,7 @@ Ersatz für das nicht mehr gepflegte Widget „days left“.
 
 ## Installation aus dem Quellcode
 
-Voraussetzungen: JDK 17 oder neuer, Android SDK mit Platform 37 und Build-Tools 37.0.0,
+Voraussetzungen: JDK 17 oder neuer, Android SDK mit Platform 37.2 und Build-Tools 37.0.0,
 `sdk.dir` in `local.properties` oder `ANDROID_HOME` gesetzt.
 
     ./gradlew assembleDebug

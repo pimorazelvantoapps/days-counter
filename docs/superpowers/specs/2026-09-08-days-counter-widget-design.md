@@ -40,7 +40,7 @@ Instanzen mit eigenem Titel, Zieldatum und Header-Farbe sind möglich.
 | Punkt | Entscheidung |
 |---|---|
 | Sprache | Kotlin |
-| minSdk / compileSdk / targetSdk | 33 / 37 / 37 |
+| minSdk / compileSdk / targetSdk | 33 / 37.2 / 37 |
 | Widget-UI | Jetpack Glance |
 | Konfigurations-UI | Jetpack Compose, Material 3 |
 | Persistenz | App-weites Preferences DataStore, Schlüssel suffigiert je Widget-ID (nicht Glance-eigen, siehe Abschnitt 6) |

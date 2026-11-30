@@ -15,4 +15,4 @@ runs:
       run: |
         # Process substitution instead of a pipe: under pipefail, `yes` dying of SIGPIPE once
         # sdkmanager exits would fail the step even when the installation succeeded.
-        "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-37.0" "build-tools;37.0.0" < <(yes) > /dev/null
+        "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-37.2" "build-tools;37.0.0" < <(yes) > /dev/null
