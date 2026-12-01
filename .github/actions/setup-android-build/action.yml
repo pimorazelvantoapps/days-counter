@@ -1,5 +1,5 @@
 name: Set up Android build
-description: JDK, Gradle with cache and wrapper validation, and the SDK packages the project compiles against.
+description: JDK and Gradle with cache and wrapper validation. The Android Gradle Plugin downloads the SDK platform and build tools the project declares.
 runs:
   using: composite
   steps:
@@ -9,10 +9,3 @@ runs:
         java-version: 21
 
     - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6
-
-    - name: Install SDK platform and build tools
-      shell: bash
-      run: |
-        # Process substitution instead of a pipe: under pipefail, `yes` dying of SIGPIPE once
-        # sdkmanager exits would fail the step even when the installation succeeded.
-        "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-37.2" "build-tools;37.0.0" < <(yes) > /dev/null
