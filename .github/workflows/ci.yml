@@ -85,11 +85,24 @@ jobs:
           path: /usr/local/lib/android/sdk/system-images/android-${{ matrix.api-level }}/google_apis/x86_64
           key: system-image-android-${{ matrix.api-level }}-google_apis-x86_64
 
+      # The emulator runner installs the latest emulator anyway; installing it here first exposes
+      # its version for the AVD cache key.
+      - name: Install emulator
+        id: emulator
+        run: |
+          # Process substitution instead of a pipe: under pipefail, `yes` dying of SIGPIPE once
+          # sdkmanager exits would fail the step even when the installation succeeded.
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install emulator --channel=0 < <(yes) > /dev/null
+          version=$(sed -n 's/^Pkg.Revision=//p' "$ANDROID_HOME/emulator/source.properties")
+          test -n "$version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
       # A cached AVD with a boot snapshot lets the test run resume the emulator instead of
       # cold-booting it. The snapshot is generated once, only when the cache misses, and saved
       # before the tests run: saved after them, the AVD's disk would contain the app signed with
-      # that runner's throwaway debug key, and every later run that cold-boots (a newer emulator
-      # cannot load the snapshot) fails with INSTALL_FAILED_UPDATE_INCOMPATIBLE.
+      # that runner's throwaway debug key, and every later run that cold-boots fails with
+      # INSTALL_FAILED_UPDATE_INCOMPATIBLE. The key contains the emulator version because a newer
+      # emulator cannot load an older snapshot and would cold-boot on every run.
       - name: Restore AVD
         id: avd-cache
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
@@ -97,7 +110,7 @@ jobs:
           path: |
             ~/.android/avd/*
             ~/.android/adb*
-          key: avd-v2-android-${{ matrix.api-level }}-google_apis-x86_64
+          key: avd-v2-android-${{ matrix.api-level }}-google_apis-x86_64-emulator-${{ steps.emulator.outputs.version }}
 
       - name: Generate AVD snapshot
         if: steps.avd-cache.outputs.cache-hit != 'true'
