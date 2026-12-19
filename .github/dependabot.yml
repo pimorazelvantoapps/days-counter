@@ -12,6 +12,12 @@ updates:
         patterns:
           - androidx.*
           - com.android.*
+    ignore:
+      # From 0.7.0 on, compose-rules requires detekt 2, which is still in alpha; the project
+      # uses detekt 1.x. Remove this entry together with the move to detekt 2.
+      - dependency-name: io.nlopez.compose.rules:detekt
+        versions:
+          - ">= 0.7.0"
 
   - package-ecosystem: github-actions
     # The root covers .github/workflows only; the composite action needs its own entry.
