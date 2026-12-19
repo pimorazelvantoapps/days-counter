@@ -43,7 +43,9 @@ class WidgetPreviewTest {
         composeRule
             .onNodeWithText(
                 "Urlaub",
-            ).performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
+            ).performSemanticsAction(
+                SemanticsActions.GetTextLayoutResult,
+            ) { getTextLayout -> assertTrue(getTextLayout(layouts)) }
         val layout = layouts.single()
 
         val visibleEnd = layout.getLineEnd(0, visibleEnd = true)
